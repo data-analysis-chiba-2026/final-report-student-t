@@ -1,0 +1,152 @@
+---
+title: "Analysis of Valentine's Day Spending Trends in the US"
+author: "Student T"
+format: docx
+editor_options: 
+  chunk_output_type: console
+---
+
+```{r}
+#| label: setup
+#| echo: false
+#| message: false
+#| warning: false
+
+# Load packages
+library(tidyverse)
+library(scales)
+```
+
+```{r}
+#| label: load data
+#| echo: false
+#| message: false
+#| warning: false
+
+# Load data
+historical_spending <-
+  readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-02-13/historical_spending.csv')
+gifts_age <- 
+  readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-02-13/gifts_age.csv')
+gifts_gender <- 
+  readr::read_csv('https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-02-13/gifts_gender.csv')
+
+```
+
+## Introduction
+
+  The dataset I chose is about Valentine's Day Consumer Data from 2013 to 2022 in the United States.
+
+  The National Retail Federation (NRF) in the United States has surveyed consumers about how they plan to celebrate Valentine’s Day annually for over a decade.
+
+  Valentine's Day spending changes based on the economy and gift trends. Also, how much people spend depends a lot on their age and what they buy.Also, Valentine's Day today is not only for lovers. Many people now celebrate it with friends and family, or even buy gifts for themselves (CBS News, 2025).
+
+Then, I made the following research questions. 
+
+- How do Valentine's Day spending trends in the US change over time, by gender, and by age?
+
+## Data visualization
+
+```{r}
+#| label: data visualization 1
+#| echo: false
+#| message: false
+#| warning: false
+#| fig.height: 6
+#| fig.width: 6
+
+ggplot(historical_spending, aes(x = Year)) +
+  geom_line(aes(y = Candy, color = "Candy")) +
+  geom_line(aes(y = Flowers, color = "Flowers")) +
+  geom_line(aes(y = Jewelry, color = "Jewelry")) +
+  geom_line(aes(y = GreetingCards, color = "GreetingCards")) +
+  geom_line(aes(y = EveningOut, color = "EveningOut")) +
+  geom_line(aes(y = Clothing, color = "Clothing")) +
+  geom_line(aes(y = GiftCards, color = "GiftCards")) +
+  labs(
+    title = "Figure 1", 
+    subtitle = "Average Spending by Item",
+    x = "Year",
+    y = "Average amount spending ($)",
+    color = "Category")
+    
+```
+
+{{< pagebreak >}}
+
+```{r}
+#| label: data visualization 2
+#| echo: false
+#| message: false
+#| warning: false
+#| fig.height: 6
+#| fig.width: 6
+
+ggplot(gifts_gender) +
+  geom_col(aes(x = "Candy", y = Candy, fill = Gender), position = "dodge") +
+  geom_col(aes(x = "Flowers", y = Flowers, fill = Gender), position = "dodge") +
+  geom_col(aes(x = "Jewelry", y = Jewelry, fill = Gender), position = "dodge") +
+  geom_col(aes(x = "GreetingCards", y = GreetingCards, fill = Gender), position = "dodge") +
+  geom_col(aes(x = "EveningOut", y = EveningOut, fill = Gender), position = "dodge") +
+  geom_col(aes(x = "Clothing", y = Clothing, fill = Gender), position = "dodge") +
+  geom_col(aes(x = "GiftCards", y = GiftCards, fill = Gender), position = "dodge") +
+  labs(
+    title = "Figure 2",
+    subtitle = "Valentine's Day Purchasing Intentions by Gender",
+    x = "Gift Category",
+    y = "Percentage Planning to Purchase (%)",
+    fill = "Gender"
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+```
+
+{{< pagebreak >}}
+
+```{r}
+#| label: data visualization 3
+#| echo: false
+#| message: false
+#| warning: false
+#| fig.height: 6
+#| fig.width: 6
+
+ggplot(gifts_age, aes(x = Age)) +
+  geom_line(aes(y = Candy, group = 1, color = "Candy")) +
+  geom_point(aes(y = Candy, color = "Candy")) +
+  geom_line(aes(y = Flowers, group = 1, color = "Flowers")) +
+  geom_point(aes(y = Flowers, color = "Flowers")) +
+  geom_line(aes(y = Jewelry, group = 1, color = "Jewelry")) +
+  geom_point(aes(y = Jewelry, color = "Jewelry")) +
+  geom_line(aes(y = GreetingCards, group = 1, color = "GreetingCards")) +
+  geom_point(aes(y = GreetingCards, color = "GreetingCards")) +
+  geom_line(aes(y = EveningOut, group = 1, color = "EveningOut")) +
+  geom_point(aes(y = EveningOut, color = "EveningOut")) +
+  geom_line(aes(y = Clothing, group = 1, color = "Clothing")) +
+  geom_point(aes(y = Clothing, color = "Clothing")) +
+  geom_line(aes(y = GiftCards, group = 1, color = "GiftCards")) +
+  geom_point(aes(y = GiftCards, color = "GiftCards")) +
+  labs(
+    title = "Figure 3",
+    subtitle = "Valentine's Day Purchasing Intentions by Age Group",
+    x = "Age Group",
+    y = "Percentage Planning to Purchase (%)",
+    color = "Category"
+  )
+```
+
+## Discussion
+
+  Figure 1 shows the average spending for each gift item from 2010 to 2022. Overall, spending is slowly increasing. Between 2020 and 2021, spending on jewelry and evening out dropped a lot because of COVID-19, as people could not go out. On the other hand, gift cards became more popular because people could send them online. Jewelry spending is always the highest. This is because jewelry items are expensive, not necessarily because more people buy them.
+
+  Figure 2 shows the percentage of people who plan to buy gifts by gender. (Note: Men are shown in red and women in blue.) Men are much more likely to buy flowers and jewelry than women. This reflects the American culture where men give gifts to women on Valentine's Day. On the other hand, candy is very popular for both men and women. It is interesting that men in the US actively buy gifts, not just receive them.
+
+  Figure 3 shows how gift choices change by age group. In general, older people buy fewer gifts. Young people prefer romantic gifts and experiences, such as candy, jewelry, and going out. However, these choices decrease as age increases. In contrast, "Greeting Cards" is the only category that increases with age. According to U.S. Mission Japan, giving cards is a long tradition in America. It starts in elementary school, where children exchange cards with classmates. As people grow older, cards remain a good way for parents and grandparents to send love to their children and grandchildren. This is probably because parents give them to children, or grandparents to grandchildren. For people aged 65 and older, greeting cards are the most common gift. Gift cards stay around 20% for all age groups.
+
+  In conclusion, Valentine's Day in the US is not just for lovers. According to CBS News (2025), more Americans now use this holiday to show love and feel closer to their family and friends. People change their spending based on social changes (like COVID-19), traditional gender roles, and their age. It is an event where people buy gifts for different reasons depending on who they are and how old they are.
+
+## References
+
+Cappelli, A. (2025, February 14). *Why do we celebrate Valentine's Day and who was Saint Valentine?* CBS News. https://www.cbsnews.com/news/valentines-day-why-celebrate-who-was-saint-valentine/ ,(access:2026/07/31)
+
+U.S. Mission Japan. (n.d.). *CELEBRATE! American Holidays: Valentine's Day*. https://jp.usembassy.gov/ja/acj-holidays-valentines-day/ ,(access:2026/07/31)
